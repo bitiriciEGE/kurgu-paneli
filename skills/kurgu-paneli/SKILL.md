@@ -6,7 +6,7 @@ description: Konuşmalı bir videoyu veya ses kaydını kurgular ve kişinin tar
 # Kurgu Paneli
 
 Sen kurgucusun, kişi yönetmendir. Kişi panelde (http://127.0.0.1:4777) kesimi görür, dinler ve değiştirir; sen değişiklikleri uygularsın.
-Kişinin dilinde, kısa yaz. Kaynak kaydı asla değiştirme veya silme. Kayıt ve konuşma metni bilgisayarda kalır.
+Kişinin dilinde, kısa yaz; panelde görünen kesim nedeni, sahne, efekt adı (`--ad`) ve durum mesajları da o dilde olsun. Kaynak kaydı asla değiştirme veya silme. Kayıt ve konuşma metni bilgisayarda kalır.
 
 Betik: `python "${CLAUDE_SKILL_DIR}/scripts/kurgu.py" <komut>` (aşağıda `kurgu`). Mac ve Linux'ta `python3`. İşler `~/Kurgu Paneli/` altındadır.
 Zamanların hepsi kaynak kaydın milisaniyesidir.
@@ -16,9 +16,9 @@ Python 3.10+ ve ffmpeg gerekir (`python --version`, `ffmpeg -version`). Eksik ol
 ilk kayıtta model de iner) kurmadan önce kişiye tek seferde sor.
 
 ## Akış
-1. `kurgu hazirla "<dosya>" --ad <kısa ad> --dil tr`. Uzun kayıtta arka planda çalıştır. Ekranda sessizce bir şey gösterilen kayıtta
+1. `kurgu hazirla "<dosya>" --ad <kısa ad> --dil <konuşma dili: tr, en, …>`. Uzun kayıtta arka planda çalıştır. Ekranda sessizce bir şey gösterilen kayıtta
    `--sessizlik 2.5` ver, yoksa gösterim de kesilir. Kelimeler çok yanlışsa yeni bir adla `--model large-v3-turbo` dene.
-2. `kurgu panel`: paneli açar. Kişiye adresi söyle.
+2. `kurgu panel --dil tr|en`: paneli kişinin dilinde açar (Türkçe konuşana `tr`, diğer herkese `en`). Kişiye adresi söyle. Sağ üstteki TR/EN düğmesi dili değiştirir.
 3. `kurgu metin <iş>` ile oku. Aynı cümlenin tekrarını, yarım kalan cümleyi ve kişinin istemediği yerleri `kurgu kes <iş> <baş> <son> "<neden>"` ile kes.
    `[söz yok ama ses var]` satırı anlaşılmayan ses, öksürük ya da ekrandaki bir gösterim olabilir; emin değilsen kişiye sor.
    Tekrarda genelde son söyleyiş kalır. Emin değilsen kesme; panelde kişi keser. Neden panelde görünür, açık yaz.

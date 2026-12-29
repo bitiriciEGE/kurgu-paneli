@@ -2,6 +2,6 @@
   "name": "kurgu-paneli",
   "owner": { "name": "bitiriciEGE" },
   "plugins": [
-    { "name": "kurgu-paneli", "source": "./", "description": "Claude konuşmalı videonu kurgular, sen zaman çizelgesinden canlı müdahale edersin." }
+    { "name": "kurgu-paneli", "source": "./", "description": "Claude konuşmalı videonu kurgular, sen zaman çizelgesinden canlı müdahale edersin. / Claude edits your talking video; you step in from a live timeline." }
   ]
 }

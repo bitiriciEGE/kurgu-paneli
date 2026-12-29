@@ -1,52 +1,50 @@
 # Kurgu Paneli
 
-**Claude videonu kurgular, sen zaman çizelgesinden canlı müdahale edersin.**
-*(English below)*
+**Claude edits your video, and you step in from a live timeline.**
 
-Kaydını verirsin. Claude sessizlikleri ve tekrarları keser, altyazıyı yazar, videoyu çıkarır. Sen tarayıcıda açılan panelde ne kestiğini görür,
-kesileni geri alır, jiletle böler, siler, sesleri taşır, kısar, altyazıyı düzeltir, not bırakırsın. Claude bunları uygular.
+**English** · [Türkçe](README.tr.md)
 
-Her şey kendi bilgisayarında çalışır: panel yalnız `127.0.0.1` adresini dinler, kaydın bir yere yüklenmez.
-Claude konuşmanın yazıya dökülmüş hâlini okur.
+Give Claude your recording. It cuts silences and repeats, writes the subtitles and renders the video. In the panel that opens in your browser you
+see what was cut, restore it, split clips with the blade, delete, move sound effects or change their level, fix subtitles and leave notes.
+Claude applies your changes.
 
-## Kurulum
+Everything runs on your own computer: the panel only listens on `127.0.0.1` and your recording is not uploaded anywhere.
+Claude does read the transcript of what you say.
 
-1. [Python 3.10+](https://www.python.org/downloads/) ve [ffmpeg](https://ffmpeg.org/download.html) kurulu olsun.
+"Kurgu Paneli" is Turkish for "editing panel".
+
+## Install
+
+1. Have [Python 3.10+](https://www.python.org/downloads/) and [ffmpeg](https://ffmpeg.org/download.html) installed.
    Windows: `winget install Gyan.FFmpeg` · Mac: `brew install ffmpeg`
-2. Claude Code'da sırayla yaz:
+2. In Claude Code, run these one after the other:
    ```
    /plugin marketplace add bitiriciEGE/kurgu-paneli
    /plugin install kurgu-paneli@kurgu-paneli
    ```
-3. Yeni bir oturum aç ve yaz: **"Şu videoyu kurgula ve paneli aç: `<dosya yolu>`"**
+3. Start a new session and write: **"Edit this video and open the panel: `<file path>`"**
 
-İlk seferde Claude konuşma tanımayı (faster-whisper) kurmak için senden izin ister.
+The first time, Claude asks for your permission to install speech recognition (faster-whisper).
 
-## Kullanım
+## Use
 
-| Panelde | Nasıl |
+| In the panel | How |
 |---|---|
-| Oynat / durdur | Boşluk |
-| Böl | Jilet (B), sonra klibe tıkla |
-| Sil | Seç, Delete |
-| Kesileni geri al | Soldaki listede "Geri al" |
-| Efekti taşı, kıs, kapat | Sürükle · üstündeki çizgiyi çek · Delete |
-| Altyazıyı düzelt | Çift tıkla |
-| Not bırak | M |
-| Geri al | Ctrl+Z |
+| Play / stop | Space |
+| Split | Blade (B), then click a clip |
+| Delete | Select, Delete |
+| Restore a cut | "Restore" in the list on the left |
+| Move, lower or turn off an effect | Drag · pull the line on it · Delete |
+| Fix a subtitle | Double-click |
+| Leave a note | M |
+| Undo | Ctrl+Z |
 
-Bitince Claude'a "değiştirdim" yaz; videoyu yeniden çıkarır. Dosyalar `Kurgu Paneli` klasöründe (kullanıcı klasörünün içinde) durur, asıl kaydın değişmez.
+When you are done, tell Claude "I changed it" and it renders the video again. Files are kept in the `Kurgu Paneli` folder in your home folder;
+your original recording is never changed.
 
-**Sınırlar:** Panel Türkçedir. Kayıtta konuşma olmalı. Yalnız ses verirsen düz zemin üzerinde altyazılı video çıkar.
+**Language:** The panel is available in English and Turkish. Switch with the **EN / TR** button at the top right.
 
----
+**Limits:** The recording needs speech. If you only give audio, you get a subtitled video on a plain background. Script commands and
+instructions inside the skill are in Turkish; Claude answers in your language.
 
-## English
-
-Claude edits your talking video or screen recording and you step in from a live timeline in your browser: restore cuts, split, delete, move and
-mix sound effects, fix subtitles, leave notes. Everything runs locally. The panel interface is in Turkish for now; Claude answers in your language.
-
-Needs Python 3.10+ and ffmpeg. In Claude Code run the two `/plugin` commands above, then say *"Edit this video and open the panel: `<path>`"*.
-When you have changed something in the panel, tell Claude "I changed it".
-
-MIT license. Tests: `python -m unittest discover tests`
+License: MIT. Tests: `python -m unittest discover tests`

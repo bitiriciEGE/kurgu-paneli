@@ -1,7 +1,7 @@
 """Kurgu Paneli'nin kurgu tarafı: kaydı hazırlar, paneldeki müdahaleleri uygular, videoyu çıkarır.
 
   kurgu.py kur                                  konuşma tanımayı kurar (bir kez, ~/Kurgu Paneli/.venv)
-  kurgu.py panel                                paneli başlatır ve tarayıcıda açar
+  kurgu.py panel [--dil tr|en]                  paneli başlatır ve tarayıcıda açar
   kurgu.py hazirla <video|ses> [--ad AD] [--dil tr] [--model small] [--sessizlik 0.7]
   kurgu.py metin <iş>                           konuşmayı cümle cümle, kaynak zamanıyla yazar
   kurgu.py kes <iş> <baş_ms> <son_ms> "<neden>" bir aralığı keser (kaynak zamanı)
@@ -138,7 +138,7 @@ def k_panel(a):
             time.sleep(0.2)
         else:
             dur("Panel başlamadı")
-    url = f"http://127.0.0.1:{a.port}/"
+    url = f"http://127.0.0.1:{a.port}/" + (f"?dil={a.dil}" if a.dil else "")
     if not a.tarayicisiz:
         webbrowser.open(url)
     print("Panel:", url)
@@ -420,7 +420,7 @@ def main():
     ap.add_argument("--jobs", default=str(P.DEFAULT_JOBS_DIR), help="iş klasörlerinin yeri (varsayılan: ~/Kurgu Paneli)")
     alt = ap.add_subparsers(dest="komut", required=True)
     alt.add_parser("kur")
-    p = alt.add_parser("panel"); p.add_argument("--port", type=int, default=P.DEFAULT_PORT); p.add_argument("--tarayicisiz", action="store_true")
+    p = alt.add_parser("panel"); p.add_argument("--port", type=int, default=P.DEFAULT_PORT); p.add_argument("--tarayicisiz", action="store_true"); p.add_argument("--dil", choices=["tr", "en"], help="panelin dili; boşsa tarayıcının diline uyar")
     p = alt.add_parser("hazirla"); p.add_argument("kaynak"); p.add_argument("--ad"); p.add_argument("--dil", default="tr", help="tr, en, … veya oto")
     p.add_argument("--model", default="small"); p.add_argument("--sessizlik", type=float, default=0.7, help="bundan uzun sessizlik kesilir; 0 kapatır")
     p.add_argument("--kelimeler", help="hazır word_timestamps.json"); p.add_argument("--tani-python", help="faster-whisper kurulu başka bir Python")

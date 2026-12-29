@@ -1,6 +1,6 @@
 {
   "name": "kurgu-paneli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Claude konuşmalı videonu kurgular, sen tarayıcıdaki zaman çizelgesinden canlı müdahale edersin. / Claude edits your talking video; you step in from a live timeline in your browser.",
   "author": { "name": "bitiriciEGE" },
   "homepage": "https://github.com/bitiriciEGE/kurgu-paneli",

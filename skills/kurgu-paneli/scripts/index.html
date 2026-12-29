@@ -2119,8 +2119,18 @@ input:focus-visible {
 }
 
 @media (max-width: 600px) {
-  .top-center {
+  .top-center,
+  .step-ratio {
     display: none;
+  }
+  .top-right {
+    gap: 2px;
+  }
+  .taslak-alert-btn {
+    max-width: 84px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .tl-headers {
     width: 58px;
@@ -2169,6 +2179,7 @@ input:focus-visible {
         <span id="step-label">—</span>
         <span class="step-ratio" id="step-ratio"></span>
       </button>
+      <button type="button" class="top-btn" id="lang-btn"></button>
       <button type="button" class="pane-toggle-btn" id="toggle-right-btn" aria-label="Denetçi panelini aç veya kapat" title="Denetçi">
         <svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <rect x="2" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
@@ -3478,14 +3489,274 @@ input:focus-visible {
   const FX_GAIN_TOP = 4;
   const FX_GAIN_BOTTOM = 34;
 
+  /* ---------------- Dil: Türkçe kaynak metin, İngilizce sözlük ---------------- */
+  const EN = {
+    "Sahne taslağı": "Scene draft",
+    "Seviye (dB)": "Level (dB)",
+    "Taslak · Bekliyor": "Draft · Pending",
+    "Kaydedilemedi.": "Could not save.",
+    "Kesilenler panelini aç veya kapat": "Show or hide the cuts panel",
+    "Kesilenler": "Cuts",
+    "İş seç": "Choose a project",
+    "Onay bekleyen taslaklara git": "Go to drafts awaiting approval",
+    "İş adımları": "Project steps",
+    "Denetçi panelini aç veya kapat": "Show or hide the inspector",
+    "Denetçi": "Inspector",
+    "Henüz iş yok. Kurgu başlayınca burada görünür.": "No projects yet. They appear here once editing starts.",
+    "0 sessizlik": "0 silences",
+    "An notu ekle": "Add a note here",
+    "Anlatımı dinlerken sustur": "Mute the voice while listening",
+    "Aralık seçmek için sürükle": "Drag to select a range",
+    "Bu ana not ekle (M)": "Add a note at this moment (M)",
+    "Bu bölüm henüz işlenmedi": "This part has not been rendered yet",
+    "Düzelt": "Request a fix",
+    "Düzeltme notu": "Fix note",
+    "Düzeltmeyi gönder": "Send fix request",
+    "Efektleri dinlerken sustur": "Mute effects while listening",
+    "Ekrana sığdır": "Fit to window",
+    "Geri al": "Undo",
+    "Geri al (Ctrl+Z)": "Undo (Ctrl+Z)",
+    "Jilet": "Blade",
+    "Jilet (B)": "Blade (B)",
+    "Jilet aracı": "Blade tool",
+    "Kapat (Esc)": "Close (Esc)",
+    "Ne düzeltilsin?…": "What should be fixed?…",
+    "Not": "Note",
+    "Notlar": "Notes",
+    "Onayla": "Approve",
+    "Oynat": "Play",
+    "Oynat / Durdur (Boşluk)": "Play / Stop (Space)",
+    "Oynatma denetimleri": "Playback controls",
+    "Sahneler": "Scenes",
+    "Ses": "Voice",
+    "Seç": "Select",
+    "Seç (A)": "Select (A)",
+    "Seçme aracı": "Selection tool",
+    "Sil": "Delete",
+    "Sil (Delete)": "Delete (Delete)",
+    "Sonraki kesim": "Next cut",
+    "Sonraki kesim (↓)": "Next cut (↓)",
+    "Sığdır": "Fit",
+    "Sığdır (Shift+Z)": "Fit (Shift+Z)",
+    "Taslak kare önizlemesi": "Draft frame preview",
+    "Taslak önizlemesini kapat": "Close draft preview",
+    "Uzaklaştır": "Zoom out",
+    "Uzaklaştır (−)": "Zoom out (−)",
+    "Vazgeç": "Cancel",
+    "Yakınlaştır": "Zoom in",
+    "Yakınlaştır (+)": "Zoom in (+)",
+    "Yakınlaştırma": "Zoom",
+    "Yalnız dinlerken sustur": "Mute while listening only",
+    "Yinele": "Redo",
+    "Yinele (Ctrl+Shift+Z)": "Redo (Ctrl+Shift+Z)",
+    "Zaman çizelgesi": "Timeline",
+    "Zaman çizelgesi yüksekliğini ayarla": "Resize the timeline",
+    "Önceki kesim": "Previous cut",
+    "Önceki kesim (↑)": "Previous cut (↑)",
+    "İzleyici": "Viewer",
+    "Altyazı": "Subtitles",
+    "Efekt": "Effects",
+    "Dinleniyor": "Listening",
+    "Kesiliyor": "Cutting",
+    "Planlanıyor": "Planning",
+    "Video çıkıyor": "Rendering",
+    "Kontrol": "Review",
+    "Bitti": "Done",
+    "Durdur": "Stop",
+    "Bağlantı koptu, yeniden deneniyor": "Connection lost, retrying",
+    "Henüz iş yok.": "No projects yet.",
+    "Efekt alınamadı": "Could not load the effect",
+    "Ses alınamadı": "Could not load the audio",
+    "Bu işin kaynak sesi bulunamadı": "No source audio found for this project",
+    "Ses hazırlanıyor": "Preparing audio",
+    "Kaynak ses çözülemedi": "Could not decode the source audio",
+    "Onaylandı": "Approved",
+    "Onaylandı (bekliyor)": "Approved (pending)",
+    "Düzeltme uygulandı": "Fix applied",
+    "Düzeltme istendi": "Fix requested",
+    "Onay bekliyor": "Awaiting approval",
+    "Altyazı kapalı": "Subtitle off",
+    "Zaman çizelgesi boş.": "The timeline is empty.",
+    "İş değişti": "Project changed",
+    "Kaydedilemedi": "Could not save",
+    "Sunucu hatası": "Server error",
+    "Kaydedildi": "Saved",
+    "Kaydedilemedi, yeniden deneniyor": "Could not save, retrying",
+    "İş seçili değil.": "No project selected.",
+    "Taslak onay bekliyor": "Draft awaiting approval",
+    "Taslak düzeltme istendi": "Draft fix requested",
+    "Taslak onaylandı": "Draft approved",
+    "Altyazı metnini düzenle": "Edit subtitle text",
+    "Aç": "Turn on",
+    "Kapat": "Turn off",
+    "Dinle": "Listen",
+    "Senin sildiğin": "Deleted by you",
+    "Geri alındı": "Restored",
+    "Hiç cümle kesilmedi, yalnız sessizlikler kısaldı.": "No sentences were cut, only silences were shortened.",
+    "Kesilen bölüm yok.": "Nothing was cut.",
+    "Not yaz…": "Write a note…",
+    "Kurgucu bir sonraki adımda okur.": "The editor reads it at the next step.",
+    "Kaydet": "Save",
+    "Not boş olamaz.": "The note cannot be empty.",
+    "Not en fazla 500 karakter olabilir.": "A note can have at most 500 characters.",
+    "Bekliyor": "Pending",
+    "Uygulandı": "Applied",
+    "Yapılamadı": "Could not be done",
+    "Başlangıç": "Start",
+    "Kaynak anı": "Source time",
+    "Süre": "Duration",
+    "Durum": "Status",
+    "Kapalı": "Off",
+    "İlk hâline döndür": "Reset",
+    "Zaman": "Time",
+    "Kesildi": "Cut",
+    "Kaynak": "Source",
+    "Altyazı metni": "Subtitle text",
+    "Altyazı metni boş olamaz.": "The subtitle cannot be empty.",
+    "Altyazı en fazla 200 karakter olabilir.": "A subtitle can have at most 200 characters.",
+    "Metni kaydet": "Save text",
+    "Kaynak giriş": "Source in",
+    "Kaynak çıkış": "Source out",
+    "Bu aralıkta kelime yok.": "No words in this range.",
+    "Seçilenleri sil": "Delete selected",
+    "Kesim": "Cut",
+    "Senin sildiğin bölüm": "Part you deleted",
+    "Kesilen bölüm": "Cut part",
+    "Neden": "Reason",
+    "Tümünü geri al": "Restore all",
+    "Sahne": "Scene",
+    "Kurgu aralığı": "Edit range",
+    "Düzelt istendi": "Fix requested",
+    "An notu": "Moment note",
+    "Bu ana not ekle": "Add a note at this moment",
+    "Bu an için not yaz…": "Write a note for this moment…",
+    "Bekleyen müdahaleler": "Pending changes",
+    "Bekleyen müdahale yok. Ayrıntı için bir klip, kesim veya sahne seçin.": "No pending changes. Select a clip, cut or scene for details.",
+    "Kurgu güncellendi (klip bölündü).": "Edit updated (clip split).",
+    "Efekt · Bekliyor": "Effect · Pending",
+    "Altyazı · Bekliyor": "Subtitle · Pending",
+    "Onayla: hepsinden vazgeç": "Confirm: discard all",
+    "Hepsinden vazgeç": "Discard all",
+    "Son işlenen kurgu": "Last applied edit",
+    "kapatıldı": "turned off",
+    "açıldı": "turned on",
+    "Düzeltme notu boş olamaz.": "The fix note cannot be empty.",
+    "Düzeltme notu en fazla 500 karakter olabilir.": "A fix note can have at most 500 characters.",
+    "Gönderilemedi.": "Could not send.",
+    "Elle kesildi": "Cut by hand",
+    "Kaydını dinliyorum": "Listening to your recording",
+    "Sessizlikleri kestim, sıra tekrarlarda": "Silences are cut, repeats are next",
+    "Videoyu çıkarıyorum": "Rendering the video",
+    "Video hazır, seni bekliyorum": "The video is ready, waiting for you",
+    "Bu parça artık yok": "This item no longer exists",
+    "baş sessizlik": "silence at the start",
+    "son sessizlik": "silence at the end",
+    "sessizlik": "silence",
+    "Bu işin kesim listesi henüz yok.": "This project has no cut list yet.",
+    "Efekt bulunamadı.": "Effect not found.",
+    "Altyazı bulunamadı.": "Subtitle not found.",
+    "Taslak bulunamadı.": "Draft not found.",
+    "İş bulunamadı.": "Project not found.",
+    "Uygulanmış müdahaleden vazgeçilemez.": "An applied change cannot be discarded.",
+    "Müdahale bulunamadı.": "Change not found."
+  };
+  const EN_KALIP = [
+    [/^Klip (#?\d+)$/, "Clip $1"],
+    [/^Sessizlik \((.*)\)$/, "Silence ($1)"],
+    [/^Kesim (\(?[\d.].*)$/, "Cut $1"],
+    [/^Sahne (.+)$/, "Scene $1"],
+    [/^sessizlik ([\d.,]+) sn$/, "silence $1 s"],
+    [/^(\d+) sessizlik$/, "$1 silences"],
+    [/^(\d+) taslak onay bekliyor$/, "$1 drafts awaiting approval"],
+    [/^Düzeltme notu: ([\s\S]*)$/, "Fix note: $1"],
+    [/^Yeni altyazı: ([\s\S]*)$/, "New subtitle: $1"],
+    [/^Seviye: (.*) \(sürükle, çift tıkla sıfırla\)$/, "Level: $1 (drag, double-click to reset)"],
+    [/^(.*) efektini aç$/, "Turn on $1"],
+    [/^An notu: ([\s\S]*)$/, "Moment note: $1"],
+    [/^(.*) ses seviyesi$/, "$1 level"],
+    [/^Altyazı \((.*)\)$/, "Subtitle ($1)"],
+    [/^(\d+) klip seçili$/, "$1 clips selected"],
+    [/^Toplam süre: (.*)$/, "Total duration: $1"],
+    [/^İçindeki cümleler \((\d+)\)$/, "Sentences inside ($1)"],
+    [/^Taslak kareler \((\d+)\)$/, "Draft frames ($1)"],
+    [/^Notlar \((\d+)\)$/, "Notes ($1)"],
+    [/^(.*) taslağını büyüt$/, "Enlarge the draft of $1"],
+    [/^(.*) taslağı$/, "Draft of $1"],
+    [/^Düzelt: ([\s\S]*)$/, "Fix: $1"],
+    [/^(.*) sahnesi için not yaz…$/, "Write a note for $1…"],
+    [/^(.*) sahnesi için not$/, "Note for $1"],
+    [/^(.*) taslağı onaylandı$/, "Draft of $1 approved"],
+    [/^(.*?) taslağı düzelt: ([\s\S]*)$/, "Fix the draft of $1: $2"],
+    [/^([\d.,–]+) geri alındı: ([\s\S]*)$/, "$1 restored: $2"],
+    [/^([\d.,–]+) geri alındı$/, "$1 restored"],
+    [/^([\d.,–]+) silindi: ([\s\S]*)$/, "$1 deleted: $2"],
+    [/^([\d.,–]+) silindi$/, "$1 deleted"],
+    [/^(.*) sonraya$/, "$1 later"],
+    [/^(.*) önceye$/, "$1 earlier"],
+    [/^Altyazı (\S+): ([\s\S]*)$/, "Subtitle $1: $2"],
+    [/^Altyazı (\S+)$/, "Subtitle $1"]
+  ];
+  const DIL = (() => {
+    const q = new URLSearchParams(location.search);
+    const istenen = q.get("dil") || q.get("lang");
+    let kayitli = null;
+    try {
+      if (istenen === "tr" || istenen === "en") localStorage.setItem("kurgu-dil", istenen);
+      kayitli = localStorage.getItem("kurgu-dil");
+    } catch (_) { /* depolama kapalı olabilir */ }
+    if (istenen === "tr" || istenen === "en") return istenen;
+    if (kayitli === "tr" || kayitli === "en") return kayitli;
+    return (navigator.languages || [navigator.language || "tr"]).some((l) => /^tr/i.test(l)) ? "tr" : "en";
+  })();
+  const OND = DIL === "en" ? "." : ",";
+  const SN = DIL === "en" ? " s" : " sn";
+
+  // Yalnız arayüz metni verilir; kişinin yazdığı not, altyazı ve sahne metinleri çevrilmez.
+  function T(s) {
+    if (DIL !== "en" || !s) return s;
+    if (Object.hasOwn(EN, s)) return EN[s];
+    for (const [re, en] of EN_KALIP) {
+      if (re.test(s)) {
+        return s.replace(re, en).replace(/^(silence )(\d+),(\d+)/, "$1$2.$3").replace(/^1 (silence|draft|clip)s/, "1 $1");
+      }
+    }
+    return s;
+  }
+
+  function translateStaticPage() {
+    document.documentElement.lang = DIL;
+    const btn = document.getElementById("lang-btn");
+    btn.textContent = DIL === "en" ? "TR" : "EN";
+    btn.title = DIL === "en" ? "Türkçe" : "English";
+    btn.setAttribute("aria-label", btn.title);
+    btn.addEventListener("click", () => {
+      if (isSaveQueueBusy()) return;
+      const u = new URL(location.href);
+      u.searchParams.delete("lang");
+      u.searchParams.set("dil", DIL === "en" ? "tr" : "en");
+      location.replace(u);
+    });
+    if (DIL !== "en") return;
+    const w = document.createTreeWalker(document.querySelector(".app"), NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) {
+      const s = w.currentNode.nodeValue.trim();
+      if (s) w.currentNode.nodeValue = w.currentNode.nodeValue.replace(s, () => T(s));
+    }
+    for (const el of document.querySelectorAll("[title], [aria-label], [placeholder], [alt]")) {
+      for (const a of ["title", "aria-label", "placeholder", "alt"]) {
+        if (el.hasAttribute(a)) el.setAttribute(a, T(el.getAttribute(a)));
+      }
+    }
+  }
+
   const STEPS = [
-    ["dinle", "Dinleniyor"],
-    ["kes", "Kesiliyor"],
-    ["planla", "Planlanıyor"],
-    ["sahneler", "Sahneler"],
-    ["render", "Video çıkıyor"],
-    ["kontrol", "Kontrol"],
-    ["bitti", "Bitti"]
+    ["dinle", T("Dinleniyor")],
+    ["kes", T("Kesiliyor")],
+    ["planla", T("Planlanıyor")],
+    ["sahneler", T("Sahneler")],
+    ["render", T("Video çıkıyor")],
+    ["kontrol", T("Kontrol")],
+    ["bitti", T("Bitti")]
   ];
   const STEP_MAP = new Map(STEPS);
   const STEP_INDEX = new Map(STEPS.map(([id], i) => [id, i + 1]));
@@ -3689,21 +3960,23 @@ input:focus-visible {
     viewerTaslakFixOpen: false
   };
 
+  translateStaticPage();
+
   /* ---------------- Formatting & SVG helpers ---------------- */
   function formatSn(ms) {
-    return (Math.max(0, ms) / 1000).toFixed(1).replace(".", ",") + " sn";
+    return (Math.max(0, ms) / 1000).toFixed(1).replace(".", OND) + SN;
   }
 
   function formatDeltaSn(deltaMs) {
     const sign = deltaMs >= 0 ? "+" : "−";
-    return sign + (Math.abs(deltaMs) / 1000).toFixed(2).replace(".", ",") + " sn";
+    return sign + (Math.abs(deltaMs) / 1000).toFixed(2).replace(".", OND) + SN;
   }
 
   function formatDb(db) {
     const v = Math.round((Number(db) || 0) * 10) / 10;
-    if (Math.abs(v) < 0.05) return "0,0 dB";
+    if (Math.abs(v) < 0.05) return "0" + OND + "0 dB";
     const sign = v > 0 ? "+" : "−";
-    return sign + Math.abs(v).toFixed(1).replace(".", ",") + " dB";
+    return sign + Math.abs(v).toFixed(1).replace(".", OND) + " dB";
   }
 
   function dbToGainLineY(db) {
@@ -3892,7 +4165,7 @@ input:focus-visible {
     const base = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
     if (!withCentis) return base;
     const cs = Math.floor((clamped % 1000) / 10);
-    return base + "," + String(cs).padStart(2, "0");
+    return base + OND + String(cs).padStart(2, "0");
   }
 
   function formatMinSec(ms) {
@@ -3965,7 +4238,7 @@ input:focus-visible {
       l2.setAttribute("stroke", "currentColor"); l2.setAttribute("stroke-width", "1.8");
       l2.setAttribute("stroke-linecap", "round");
       dom.iconPlay.append(l1, l2);
-      dom.btnPlay.setAttribute("aria-label", "Durdur");
+      dom.btnPlay.setAttribute("aria-label", T("Durdur"));
     } else {
       const p = document.createElementNS(SVG_NS, "path");
       p.setAttribute("d", "M4.5 3.2L12.5 8L4.5 12.8V3.2Z");
@@ -3973,7 +4246,7 @@ input:focus-visible {
       p.setAttribute("stroke-width", "1.5");
       p.setAttribute("stroke-linejoin", "round");
       dom.iconPlay.append(p);
-      dom.btnPlay.setAttribute("aria-label", "Oynat");
+      dom.btnPlay.setAttribute("aria-label", T("Oynat"));
     }
   }
 
@@ -4075,7 +4348,7 @@ input:focus-visible {
 
   function renderSaveStatus() {
     if (state.disconnected) {
-      dom.saveStatus.textContent = "Bağlantı koptu, yeniden deneniyor";
+      dom.saveStatus.textContent = T("Bağlantı koptu, yeniden deneniyor");
       dom.saveStatus.className = "save-status is-warn";
       return;
     }
@@ -4112,7 +4385,7 @@ input:focus-visible {
     if (!state.jobs.length) {
       const div = document.createElement("div");
       div.className = "step-item is-future";
-      div.textContent = "Henüz iş yok.";
+      div.textContent = T("Henüz iş yok.");
       dom.jobMenu.append(div);
       return;
     }
@@ -4351,7 +4624,7 @@ input:focus-visible {
           const url = "/api/efekt?ad=" + encodeURIComponent(ad) + "&id=" + encodeURIComponent(effectId);
           const res = await fetch(url, { cache: "no-store" });
           if (gen !== state.jobLoadGen) return;
-          if (!res.ok) throw new Error("Efekt alınamadı");
+          if (!res.ok) throw new Error(T("Efekt alınamadı"));
           const arrBuf = await res.arrayBuffer();
           if (gen !== state.jobLoadGen) return;
           const decoded = await ctx.decodeAudioData(arrBuf);
@@ -4438,7 +4711,7 @@ input:focus-visible {
     try {
       const res = await fetch("/api/ses?ad=" + encodeURIComponent(ad), { cache: "no-store" });
       if (gen !== state.jobLoadGen) return;
-      if (!res.ok) throw new Error("Ses alınamadı");
+      if (!res.ok) throw new Error(T("Ses alınamadı"));
       const arrBuf = await res.arrayBuffer();
       if (gen !== state.jobLoadGen) return;
       const ctx = ensureAudioGraph();
@@ -4470,13 +4743,13 @@ input:focus-visible {
     dom.btnPlay.disabled = !ready;
 
     if (!hasAudio) {
-      dom.viewerAudioNote.textContent = "Bu işin kaynak sesi bulunamadı";
+      dom.viewerAudioNote.textContent = T("Bu işin kaynak sesi bulunamadı");
       dom.viewerAudioNote.hidden = false;
     } else if (state.audioLoading) {
-      dom.viewerAudioNote.textContent = "Ses hazırlanıyor";
+      dom.viewerAudioNote.textContent = T("Ses hazırlanıyor");
       dom.viewerAudioNote.hidden = false;
     } else if (state.audioError) {
-      dom.viewerAudioNote.textContent = "Kaynak ses çözülemedi";
+      dom.viewerAudioNote.textContent = T("Kaynak ses çözülemedi");
       dom.viewerAudioNote.hidden = false;
     } else {
       dom.viewerAudioNote.hidden = true;
@@ -4879,21 +5152,21 @@ input:focus-visible {
     dom.viewerTaslakTitle.textContent = `${t.sahne} (${t.id})`;
 
     if (t.karar === "onay") {
-      dom.viewerTaslakStatus.textContent = t.durum === "uygulandi" ? "Onaylandı" : "Onaylandı (bekliyor)";
+      dom.viewerTaslakStatus.textContent = t.durum === "uygulandi" ? T("Onaylandı") : T("Onaylandı (bekliyor)");
       dom.viewerTaslakStatus.className = "taslak-status is-ok";
     } else if (t.karar === "duzelt") {
-      dom.viewerTaslakStatus.textContent = t.durum === "uygulandi" ? "Düzeltme uygulandı" : "Düzeltme istendi";
+      dom.viewerTaslakStatus.textContent = t.durum === "uygulandi" ? T("Düzeltme uygulandı") : T("Düzeltme istendi");
       dom.viewerTaslakStatus.className = "taslak-status is-warn";
     } else {
-      dom.viewerTaslakStatus.textContent = "Onay bekliyor";
+      dom.viewerTaslakStatus.textContent = T("Onay bekliyor");
       dom.viewerTaslakStatus.className = "taslak-status";
     }
 
     if (t.karar === "duzelt" && t.metin && !state.viewerTaslakFixOpen) {
-      dom.viewerTaslakNote.textContent = `Düzeltme notu: ${t.metin}`;
+      dom.viewerTaslakNote.textContent = T(`Düzeltme notu: ${t.metin}`);
       dom.viewerTaslakNote.hidden = false;
     } else if (t.durum === "yapilamadi" && t.aciklama) {
-      dom.viewerTaslakNote.textContent = t.aciklama;
+      dom.viewerTaslakNote.textContent = T(t.aciklama);
       dom.viewerTaslakNote.hidden = false;
     } else {
       dom.viewerTaslakNote.hidden = true;
@@ -4947,12 +5220,12 @@ input:focus-visible {
           dom.viewerVideo.classList.remove("has-sub-strip");
         } else if (modSub.kapali) {
           dom.viewerSubStrip.hidden = false;
-          dom.viewerSubStrip.textContent = "Altyazı kapalı";
+          dom.viewerSubStrip.textContent = T("Altyazı kapalı");
           dom.viewerSubStrip.classList.add("is-off");
           dom.viewerVideo.classList.add("has-sub-strip");
         } else {
           dom.viewerSubStrip.hidden = false;
-          dom.viewerSubStrip.textContent = "Yeni altyazı: " + modSub.metin;
+          dom.viewerSubStrip.textContent = T("Yeni altyazı: " + modSub.metin);
           dom.viewerSubStrip.classList.remove("is-off");
           dom.viewerVideo.classList.add("has-sub-strip");
         }
@@ -5041,7 +5314,7 @@ input:focus-visible {
     } else if (plainFallbackText) {
       dom.viewerTranscript.textContent = plainFallbackText;
     } else {
-      dom.viewerTranscript.textContent = state.kalan.length === 0 ? "Zaman çizelgesi boş." : "";
+      dom.viewerTranscript.textContent = state.kalan.length === 0 ? T("Zaman çizelgesi boş.") : "";
     }
 
     if (activeSub) {
@@ -5111,13 +5384,13 @@ input:focus-visible {
       state.editSeq++;
 
       if (gen !== state.jobLoadGen || ad !== state.currentAd) {
-        const err = new Error("İş değişti");
+        const err = new Error(T("İş değişti"));
         task.rejecters.forEach((fn) => fn(err));
         return;
       }
 
       if (res.status === 400 || res.status === 409) {
-        const msg = data.hata || "Kaydedilemedi";
+        const msg = (data.hata && T(data.hata)) || T("Kaydedilemedi");
         if (task.retryable) {
           setSaveStatus(msg, "warn", false);
         }
@@ -5127,7 +5400,7 @@ input:focus-visible {
         return;
       }
       if (!res.ok) {
-        throw new Error("Sunucu hatası");
+        throw new Error(T("Sunucu hatası"));
       }
 
       state.disconnected = false;
@@ -5138,7 +5411,7 @@ input:focus-visible {
       if (state.saveQueue.length > 0) {
         drainSaveQueue();
       } else {
-        setSaveStatus("Kaydedildi", "ok", true);
+        setSaveStatus(T("Kaydedildi"), "ok", true);
         renderTimelineNotes(false);
         renderTimelineScenes(false);
         renderTimelineSubtitles(false);
@@ -5157,14 +5430,14 @@ input:focus-visible {
         } else {
           task.resolvers.forEach((fn) => fn(null));
         }
-        setSaveStatus("Kaydedilemedi, yeniden deneniyor", "warn", false);
+        setSaveStatus(T("Kaydedilemedi, yeniden deneniyor"), "warn", false);
         if (state.saveRetryTimer !== null) clearTimeout(state.saveRetryTimer);
         state.saveRetryTimer = window.setTimeout(() => {
           state.saveRetryTimer = null;
           drainSaveQueue();
         }, 2000);
       } else {
-        task.rejecters.forEach((fn) => fn(err instanceof Error ? err : new Error("Kaydedilemedi.")));
+        task.rejecters.forEach((fn) => fn(err instanceof Error ? err : new Error(T("Kaydedilemedi."))));
         if (state.saveQueue.length > 0) drainSaveQueue();
       }
     }
@@ -5212,7 +5485,7 @@ input:focus-visible {
   }
 
   function saveTaslakRequest(taslakId, degisim) {
-    if (!state.currentAd) return Promise.reject(new Error("İş seçili değil."));
+    if (!state.currentAd) return Promise.reject(new Error(T("İş seçili değil.")));
     const payload = {
       ad: state.currentAd,
       tur: "taslak",
@@ -5659,11 +5932,11 @@ input:focus-visible {
     document.title = state.job.baslik + " — Kurgu Paneli";
     dom.stepLabel.textContent = stepLabel;
     dom.stepRatio.textContent = stepNum + "/" + STEPS.length;
-    dom.topMsg.textContent = (!state.job.adim_tahmin && state.job.mesaj) || stepLabel;
+    dom.topMsg.textContent = (!state.job.adim_tahmin && T(state.job.mesaj)) || stepLabel;
 
     const pendingTaslaks = (state.job.taslaklar || []).filter((t) => !t.karar);
     if (pendingTaslaks.length > 0) {
-      dom.taslakAlertBtn.textContent = `${pendingTaslaks.length} taslak onay bekliyor`;
+      dom.taslakAlertBtn.textContent = T(`${pendingTaslaks.length} taslak onay bekliyor`);
       dom.taslakAlertBtn.hidden = false;
     } else {
       dom.taslakAlertBtn.hidden = true;
@@ -5780,8 +6053,8 @@ input:focus-visible {
         btn.classList.add("is-selected");
       }
       const durStr = formatSn(g.srcEnd - g.srcStart);
-      btn.setAttribute("aria-label", `Kesim ${durStr}`);
-      btn.title = `Kesim (${durStr})`;
+      btn.setAttribute("aria-label", T(`Kesim ${durStr}`));
+      btn.title = T(`Kesim (${durStr})`);
 
       const svg = document.createElementNS(SVG_NS, "svg");
       svg.setAttribute("width", "10");
@@ -5843,20 +6116,20 @@ input:focus-visible {
       if (state.selection.type === "scene" && state.selection.sceneId === s.id) {
         btn.classList.add("is-selected");
       }
-      btn.setAttribute("aria-label", `Sahne ${s.id}`);
+      btn.setAttribute("aria-label", T(`Sahne ${s.id}`));
 
       const idRow = document.createElement("span");
       idRow.className = "scene-clip-id";
       const sTaslaks = taslakByScene.get(s.id) || [];
       if (sTaslaks.length > 0) {
         let kind = "bekliyor";
-        let tip = "Taslak onay bekliyor";
+        let tip = T("Taslak onay bekliyor");
         if (sTaslaks.some((t) => t.karar === "duzelt")) {
           kind = "duzelt";
-          tip = "Taslak düzeltme istendi";
+          tip = T("Taslak düzeltme istendi");
         } else if (sTaslaks.every((t) => t.karar === "onay" && t.durum !== "yapilamadi")) {
           kind = "onay";
-          tip = "Taslak onaylandı";
+          tip = T("Taslak onaylandı");
         }
         const badge = document.createElement("span");
         badge.className = "scene-taslak-icon";
@@ -5907,7 +6180,7 @@ input:focus-visible {
     input.className = "sub-inline-input";
     input.maxLength = 200;
     input.value = sub.metin;
-    input.setAttribute("aria-label", "Altyazı metnini düzenle");
+    input.setAttribute("aria-label", T("Altyazı metnini düzenle"));
     const x = proj.editStart * state.pxPerMs;
     const w = Math.max(160, proj.duration * state.pxPerMs);
     input.style.left = x + "px";
@@ -6067,7 +6340,7 @@ input:focus-visible {
       const gainHit = document.createElement("div");
       gainHit.className = "fx-gain-hit";
       gainHit.dataset.effectId = ef.id;
-      gainHit.title = `Seviye: ${formatDb(ef.kazanc_db)} (sürükle, çift tıkla sıfırla)`;
+      gainHit.title = T(`Seviye: ${formatDb(ef.kazanc_db)} (sürükle, çift tıkla sıfırla)`);
       gainHit.style.top = dbToGainLineY(ef.kazanc_db) + "px";
       const gainLine = document.createElement("div");
       gainLine.className = "fx-gain-line";
@@ -6089,8 +6362,8 @@ input:focus-visible {
         const openBtn = document.createElement("button");
         openBtn.type = "button";
         openBtn.className = "clip-enable-btn";
-        openBtn.textContent = "Aç";
-        openBtn.setAttribute("aria-label", `${ef.ad} efektini aç`);
+        openBtn.textContent = T("Aç");
+        openBtn.setAttribute("aria-label", T(`${ef.ad} efektini aç`));
         openBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
         openBtn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -6124,7 +6397,7 @@ input:focus-visible {
       if (state.selection.type === "note" && state.selection.noteId === n.id) {
         btn.classList.add("is-selected");
       }
-      btn.setAttribute("aria-label", `An notu: ${n.metin}`);
+      btn.setAttribute("aria-label", T(`An notu: ${n.metin}`));
       btn.title = n.metin;
 
       const svg = document.createElementNS(SVG_NS, "svg");
@@ -6425,7 +6698,7 @@ input:focus-visible {
         const m = Math.floor(s / 60);
         const remS = s % 60;
         const tenth = Math.floor((t % 1000) / 100);
-        label = m + ":" + String(remS).padStart(2, "0") + "," + tenth;
+        label = m + ":" + String(remS).padStart(2, "0") + OND + tenth;
       } else {
         label = formatMinSec(t);
       }
@@ -6627,8 +6900,8 @@ input:focus-visible {
       playBtn.type = "button";
       playBtn.className = "cut-play-btn" + (state.previewId === item.previewId ? " is-playing" : "");
       playBtn.disabled = !state.audioBuffer;
-      playBtn.setAttribute("aria-label", state.previewId === item.previewId ? "Durdur" : "Dinle");
-      playBtn.title = state.previewId === item.previewId ? "Durdur" : "Dinle";
+      playBtn.setAttribute("aria-label", state.previewId === item.previewId ? T("Durdur") : T("Dinle"));
+      playBtn.title = state.previewId === item.previewId ? T("Durdur") : T("Dinle");
       playBtn.append(makePlaySmallSvg(state.previewId === item.previewId));
       playBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -6643,7 +6916,7 @@ input:focus-visible {
         top.className = "cut-item-top";
         const tag = document.createElement("span");
         tag.className = "cut-tag";
-        tag.textContent = "Senin sildiğin";
+        tag.textContent = T("Senin sildiğin");
         top.append(tag);
         main.append(top);
       }
@@ -6664,13 +6937,13 @@ input:focus-visible {
       if (item.restored) {
         const lbl = document.createElement("span");
         lbl.className = "restored-lbl";
-        lbl.textContent = "Geri alındı";
+        lbl.textContent = T("Geri alındı");
         foot.append(lbl);
       } else {
         const restoreBtn = document.createElement("button");
         restoreBtn.type = "button";
         restoreBtn.className = "link-btn";
-        restoreBtn.textContent = "Geri al";
+        restoreBtn.textContent = (DIL === "en" ? "Restore" : "Geri al");
         restoreBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           doRestoreRange(item.bas_ms, item.son_ms);
@@ -6701,7 +6974,7 @@ input:focus-visible {
           type: "cut",
           bas_ms: item.bas_ms,
           son_ms: item.son_ms,
-          neden: item.neden || (item.userDeleted ? "Senin sildiğin" : ""),
+          neden: T(item.neden) || (item.userDeleted ? T("Senin sildiğin") : ""),
           metin: item.metin,
           userDeleted: Boolean(item.userDeleted)
         };
@@ -6717,14 +6990,14 @@ input:focus-visible {
 
     for (let i = 0; i < userDeleted.length; i++) {
       const [a, b] = userDeleted[i];
-      const txt = wordTextInRange(kelimeler, a, b) || `Sessizlik (${formatSn(b - a)})`;
+      const txt = wordTextInRange(kelimeler, a, b) || T(`Sessizlik (${formatSn(b - a)})`);
       dom.cutsList.append(
         makeRow({
           previewId: `del:${a}-${b}`,
           bas_ms: a,
           son_ms: b,
           metin: txt,
-          neden: "Senin sildiğin",
+          neden: T("Senin sildiğin"),
           isSilence: false,
           userDeleted: true,
           restored: false
@@ -6740,7 +7013,7 @@ input:focus-visible {
           bas_ms: k.bas_ms,
           son_ms: k.son_ms,
           metin: k.metin,
-          neden: k.neden,
+          neden: T(k.neden),
           isSilence: false,
           userDeleted: false,
           restored: isIntervalRestored(k.bas_ms, k.son_ms, mergedKalan)
@@ -6752,14 +7025,14 @@ input:focus-visible {
       const empty = document.createElement("div");
       empty.className = "pane-empty";
       empty.textContent = silences.length > 0
-        ? "Hiç cümle kesilmedi, yalnız sessizlikler kısaldı."
-        : "Kesilen bölüm yok.";
+        ? T("Hiç cümle kesilmedi, yalnız sessizlikler kısaldı.")
+        : T("Kesilen bölüm yok.");
       dom.cutsList.append(empty);
     }
 
     if (silences.length > 0) {
       dom.silencesWrap.hidden = false;
-      dom.silencesLabel.textContent = `${silences.length} sessizlik`;
+      dom.silencesLabel.textContent = T(`${silences.length} sessizlik`);
       dom.silencesToggle.setAttribute("aria-expanded", String(state.silencesOpen));
       dom.silencesList.hidden = !state.silencesOpen;
       dom.silencesList.replaceChildren();
@@ -6772,7 +7045,7 @@ input:focus-visible {
               bas_ms: k.bas_ms,
               son_ms: k.son_ms,
               metin: k.metin,
-              neden: k.neden,
+              neden: T(k.neden),
               isSilence: true,
               userDeleted: false,
               restored: isIntervalRestored(k.bas_ms, k.son_ms, mergedKalan)
@@ -6804,8 +7077,8 @@ input:focus-visible {
     ta.className = "note-textarea";
     ta.rows = 3;
     ta.maxLength = 500;
-    ta.placeholder = opts.placeholder || "Not yaz…";
-    ta.setAttribute("aria-label", opts.ariaLabel || "Not");
+    ta.placeholder = opts.placeholder || T("Not yaz…");
+    ta.setAttribute("aria-label", opts.ariaLabel || T("Not"));
 
     const errEl = document.createElement("p");
     errEl.className = "note-err";
@@ -6816,7 +7089,7 @@ input:focus-visible {
 
     const hint = document.createElement("span");
     hint.className = "note-hint";
-    hint.textContent = "Kurgucu bir sonraki adımda okur.";
+    hint.textContent = T("Kurgucu bir sonraki adımda okur.");
 
     const btns = document.createElement("div");
     btns.className = "insp-actions";
@@ -6825,7 +7098,7 @@ input:focus-visible {
       const cBtn = document.createElement("button");
       cBtn.type = "button";
       cBtn.className = "link-btn is-muted";
-      cBtn.textContent = "Vazgeç";
+      cBtn.textContent = T("Vazgeç");
       cBtn.addEventListener("click", opts.onCancel);
       btns.append(cBtn);
     }
@@ -6833,7 +7106,7 @@ input:focus-visible {
     const saveBtn = document.createElement("button");
     saveBtn.type = "button";
     saveBtn.className = "btn-accent";
-    saveBtn.textContent = "Kaydet";
+    saveBtn.textContent = T("Kaydet");
     btns.append(saveBtn);
 
     foot.append(hint, btns);
@@ -6842,13 +7115,13 @@ input:focus-visible {
     const submit = async () => {
       const metin = ta.value.trim();
       if (!metin) {
-        errEl.textContent = "Not boş olamaz.";
+        errEl.textContent = T("Not boş olamaz.");
         errEl.hidden = false;
         ta.focus();
         return;
       }
       if (metin.length > 500) {
-        errEl.textContent = "Not en fazla 500 karakter olabilir.";
+        errEl.textContent = T("Not en fazla 500 karakter olabilir.");
         errEl.hidden = false;
         ta.focus();
         return;
@@ -6900,9 +7173,9 @@ input:focus-visible {
     const parts = [];
     if (showContext && note.sahne) parts.push(note.sahne);
     if (typeof note.kaynak_ms === "number") parts.push(formatTimecode(note.kaynak_ms, true));
-    if (note.durum === "bekliyor") parts.push("Bekliyor");
-    else if (note.durum === "uygulandi") parts.push("Uygulandı");
-    else if (note.durum === "yapilamadi") parts.push("Yapılamadı");
+    if (note.durum === "bekliyor") parts.push(T("Bekliyor"));
+    else if (note.durum === "uygulandi") parts.push(T("Uygulandı"));
+    else if (note.durum === "yapilamadi") parts.push(T("Yapılamadı"));
     left.textContent = parts.join(" · ");
     meta.append(left);
 
@@ -6910,7 +7183,7 @@ input:focus-visible {
       const cancelBtn = document.createElement("button");
       cancelBtn.type = "button";
       cancelBtn.className = "link-btn is-muted";
-      cancelBtn.textContent = "Vazgeç";
+      cancelBtn.textContent = T("Vazgeç");
       cancelBtn.addEventListener("click", async () => {
         cancelBtn.disabled = true;
         try { await cancelItemRequest(note.id); } catch (_) { cancelBtn.disabled = false; }
@@ -6922,7 +7195,7 @@ input:focus-visible {
     if (note.durum === "yapilamadi" && note.aciklama) {
       const r = document.createElement("p");
       r.className = "insp-reason";
-      r.textContent = note.aciklama;
+      r.textContent = T(note.aciklama);
       row.append(r);
     }
     return row;
@@ -6972,7 +7245,7 @@ input:focus-visible {
         renderInspector(true);
         return;
       }
-      dom.inspBadge.textContent = "Efekt";
+      dom.inspBadge.textContent = T("Efekt");
       const proj = M.projectEffectToEdit(state.kalan, ef);
       const audioRec = state.effectAudio.get(ef.id);
       const canPreview = Boolean(audioRec && audioRec.buffer);
@@ -6989,11 +7262,11 @@ input:focus-visible {
       const kv = document.createElement("div");
       kv.className = "insp-kv";
       const kvRows = [
-        ["Başlangıç", formatTimecode(proj.editStart, true)],
-        ["Kaynak anı", formatTimecode(ef.kaynak_ms, true)],
-        ["Süre", formatSn(ef.sure_ms)]
+        [T("Başlangıç"), formatTimecode(proj.editStart, true)],
+        [T("Kaynak anı"), formatTimecode(ef.kaynak_ms, true)],
+        [T("Süre"), formatSn(ef.sure_ms)]
       ];
-      if (ef.kapali) kvRows.push(["Durum", "Kapalı"]);
+      if (ef.kapali) kvRows.push([T("Durum"), T("Kapalı")]);
       for (const [k, v] of kvRows) {
         const dk = document.createElement("span"); dk.className = "insp-k"; dk.textContent = k;
         const dv = document.createElement("span"); dv.className = "insp-v"; dv.textContent = v;
@@ -7002,7 +7275,7 @@ input:focus-visible {
 
       const sliderLabel = document.createElement("div");
       sliderLabel.className = "insp-k";
-      sliderLabel.textContent = "Seviye (dB)";
+      sliderLabel.textContent = T("Seviye (dB)");
 
       const sliderRow = document.createElement("div");
       sliderRow.className = "insp-slider-row";
@@ -7013,7 +7286,7 @@ input:focus-visible {
       slider.max = String(M.MAX_EFFECT_DB);
       slider.step = "0.5";
       slider.value = String(ef.kazanc_db);
-      slider.setAttribute("aria-label", `${ef.ad} ses seviyesi`);
+      slider.setAttribute("aria-label", T(`${ef.ad} ses seviyesi`));
       const valEl = document.createElement("span");
       valEl.className = "insp-slider-val";
       valEl.textContent = formatDb(ef.kazanc_db);
@@ -7037,14 +7310,14 @@ input:focus-visible {
       listenBtn.type = "button";
       listenBtn.className = "btn-flat";
       listenBtn.disabled = !canPreview;
-      listenBtn.textContent = state.previewId === prevId ? "Durdur" : "Dinle";
+      listenBtn.textContent = state.previewId === prevId ? T("Durdur") : T("Dinle");
       listenBtn.addEventListener("click", () => playEffectPreview(ef.id));
       acts.append(listenBtn);
 
       const toggleBtn = document.createElement("button");
       toggleBtn.type = "button";
       toggleBtn.className = ef.kapali ? "btn-accent" : "btn-warn";
-      toggleBtn.textContent = ef.kapali ? "Aç" : "Kapat";
+      toggleBtn.textContent = ef.kapali ? T("Aç") : T("Kapat");
       toggleBtn.addEventListener("click", () => {
         commitEffectChange(ef.id, { kapali: !ef.kapali });
       });
@@ -7054,7 +7327,7 @@ input:focus-visible {
       resetBtn.type = "button";
       resetBtn.className = "btn-flat";
       resetBtn.disabled = !modified;
-      resetBtn.textContent = "İlk hâline döndür";
+      resetBtn.textContent = T("İlk hâline döndür");
       resetBtn.addEventListener("click", () => {
         commitEffectChange(ef.id, {
           kaynak_ms: ef.temel.kaynak_ms,
@@ -7069,7 +7342,7 @@ input:focus-visible {
       if (ef.durum === "yapilamadi" && ef.aciklama) {
         const r = document.createElement("p");
         r.className = "insp-reason";
-        r.textContent = ef.aciklama;
+        r.textContent = T(ef.aciklama);
         sec.append(r);
       }
       dom.inspBody.append(sec);
@@ -7084,7 +7357,7 @@ input:focus-visible {
         renderInspector(true);
         return;
       }
-      dom.inspBadge.textContent = "Altyazı";
+      dom.inspBadge.textContent = T("Altyazı");
       const proj = M.projectSubtitleToEdit(state.kalan, sub);
       const modified = M.isSubtitleModified(sub);
 
@@ -7093,18 +7366,18 @@ input:focus-visible {
 
       const h = document.createElement("h3");
       h.className = "insp-title";
-      h.textContent = `Altyazı (${sub.id})`;
+      h.textContent = T(`Altyazı (${sub.id})`);
 
       const kv = document.createElement("div");
       kv.className = "insp-kv";
       const kvRows = [
-        ["Zaman", proj.visible
+        [T("Zaman"), proj.visible
           ? `${formatTimecode(proj.editStart, true)} – ${formatTimecode(proj.editEnd, true)}`
-          : "Kesildi"],
-        ["Kaynak", `${formatTimecode(sub.kaynak_bas_ms, true)} – ${formatTimecode(sub.kaynak_son_ms, true)}`],
-        ["Süre", formatSn(sub.kaynak_son_ms - sub.kaynak_bas_ms)]
+          : T("Kesildi")],
+        [T("Kaynak"), `${formatTimecode(sub.kaynak_bas_ms, true)} – ${formatTimecode(sub.kaynak_son_ms, true)}`],
+        [T("Süre"), formatSn(sub.kaynak_son_ms - sub.kaynak_bas_ms)]
       ];
-      if (sub.kapali) kvRows.push(["Durum", "Kapalı"]);
+      if (sub.kapali) kvRows.push([T("Durum"), T("Kapalı")]);
       for (const [k, v] of kvRows) {
         const dk = document.createElement("span"); dk.className = "insp-k"; dk.textContent = k;
         const dv = document.createElement("span"); dv.className = "insp-v"; dv.textContent = v;
@@ -7116,7 +7389,7 @@ input:focus-visible {
       ta.rows = 3;
       ta.maxLength = 200;
       ta.value = sub.metin;
-      ta.setAttribute("aria-label", "Altyazı metni");
+      ta.setAttribute("aria-label", T("Altyazı metni"));
 
       const errEl = document.createElement("p");
       errEl.className = "note-err";
@@ -7125,13 +7398,13 @@ input:focus-visible {
       const saveSubText = () => {
         const val = ta.value.trim();
         if (!val) {
-          errEl.textContent = "Altyazı metni boş olamaz.";
+          errEl.textContent = T("Altyazı metni boş olamaz.");
           errEl.hidden = false;
           ta.focus();
           return;
         }
         if (val.length > 200) {
-          errEl.textContent = "Altyazı en fazla 200 karakter olabilir.";
+          errEl.textContent = T("Altyazı en fazla 200 karakter olabilir.");
           errEl.hidden = false;
           ta.focus();
           return;
@@ -7161,14 +7434,14 @@ input:focus-visible {
       const saveBtn = document.createElement("button");
       saveBtn.type = "button";
       saveBtn.className = "btn-accent";
-      saveBtn.textContent = "Metni kaydet";
+      saveBtn.textContent = T("Metni kaydet");
       saveBtn.addEventListener("click", saveSubText);
       acts.append(saveBtn);
 
       const toggleBtn = document.createElement("button");
       toggleBtn.type = "button";
       toggleBtn.className = sub.kapali ? "btn-accent" : "btn-warn";
-      toggleBtn.textContent = sub.kapali ? "Aç" : "Kapat";
+      toggleBtn.textContent = sub.kapali ? T("Aç") : T("Kapat");
       toggleBtn.addEventListener("click", () => {
         commitSubtitleChange(sub.id, { kapali: !sub.kapali });
       });
@@ -7178,7 +7451,7 @@ input:focus-visible {
       resetBtn.type = "button";
       resetBtn.className = "btn-flat";
       resetBtn.disabled = !modified;
-      resetBtn.textContent = "İlk hâline döndür";
+      resetBtn.textContent = T("İlk hâline döndür");
       resetBtn.addEventListener("click", () => {
         commitSubtitleChange(sub.id, {
           kaynak_bas_ms: sub.temel.kaynak_bas_ms,
@@ -7193,7 +7466,7 @@ input:focus-visible {
       if (sub.durum === "yapilamadi" && sub.aciklama) {
         const r = document.createElement("p");
         r.className = "insp-reason";
-        r.textContent = sub.aciklama;
+        r.textContent = T(sub.aciklama);
         sec.append(r);
       }
       dom.inspBody.append(sec);
@@ -7211,20 +7484,20 @@ input:focus-visible {
           renderInspector(true);
           return;
         }
-        dom.inspBadge.textContent = `Klip ${idx + 1}`;
+        dom.inspBadge.textContent = T(`Klip ${idx + 1}`);
         const sec = document.createElement("div");
         sec.className = "insp-section";
 
         const h = document.createElement("h3");
         h.className = "insp-title";
-        h.textContent = `Klip #${idx + 1}`;
+        h.textContent = T(`Klip #${idx + 1}`);
 
         const kv = document.createElement("div");
         kv.className = "insp-kv";
         const rows = [
-          ["Kaynak giriş", formatTimecode(seg[0], true)],
-          ["Kaynak çıkış", formatTimecode(seg[1], true)],
-          ["Süre", formatSn(seg[1] - seg[0])]
+          [T("Kaynak giriş"), formatTimecode(seg[0], true)],
+          [T("Kaynak çıkış"), formatTimecode(seg[1], true)],
+          [T("Süre"), formatSn(seg[1] - seg[0])]
         ];
         for (const [k, v] of rows) {
           const dk = document.createElement("span"); dk.className = "insp-k"; dk.textContent = k;
@@ -7234,15 +7507,15 @@ input:focus-visible {
 
         const txt = document.createElement("p");
         txt.className = "insp-text";
-        txt.textContent = wordTextInRange(kelimeler, seg[0], seg[1]) || "Bu aralıkta kelime yok.";
+        txt.textContent = wordTextInRange(kelimeler, seg[0], seg[1]) || T("Bu aralıkta kelime yok.");
 
         const acts = document.createElement("div");
         acts.className = "insp-actions";
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "btn-warn";
-        delBtn.textContent = "Sil";
-        delBtn.title = "Sil (Delete)";
+        delBtn.textContent = T("Sil");
+        delBtn.title = T("Sil (Delete)");
         delBtn.addEventListener("click", doDeleteSelection);
         acts.append(delBtn);
 
@@ -7254,20 +7527,20 @@ input:focus-visible {
         sec.className = "insp-section";
         const h = document.createElement("h3");
         h.className = "insp-title";
-        h.textContent = `${indices.length} klip seçili`;
+        h.textContent = T(`${indices.length} klip seçili`);
         let durSum = 0;
         for (const i of indices) {
           if (state.kalan[i]) durSum += state.kalan[i][1] - state.kalan[i][0];
         }
         const p = document.createElement("p");
         p.className = "insp-muted num";
-        p.textContent = `Toplam süre: ${formatSn(durSum)}`;
+        p.textContent = T(`Toplam süre: ${formatSn(durSum)}`);
         const acts = document.createElement("div");
         acts.className = "insp-actions";
         const delBtn = document.createElement("button");
         delBtn.type = "button";
         delBtn.className = "btn-warn";
-        delBtn.textContent = "Seçilenleri sil";
+        delBtn.textContent = T("Seçilenleri sil");
         delBtn.addEventListener("click", doDeleteSelection);
         acts.append(delBtn);
         sec.append(h, p, acts);
@@ -7278,7 +7551,7 @@ input:focus-visible {
 
     // 2. Selected cut
     if (sel.type === "cut") {
-      dom.inspBadge.textContent = "Kesim";
+      dom.inspBadge.textContent = T("Kesim");
       const bas = sel.bas_ms;
       const son = sel.son_ms;
       const mergedKalan = M.mergeIntervals(state.kalan);
@@ -7290,16 +7563,16 @@ input:focus-visible {
 
       const h = document.createElement("h3");
       h.className = "insp-title";
-      h.textContent = sel.userDeleted ? "Senin sildiğin bölüm" : "Kesilen bölüm";
+      h.textContent = sel.userDeleted ? T("Senin sildiğin bölüm") : T("Kesilen bölüm");
 
       const kv = document.createElement("div");
       kv.className = "insp-kv";
-      const neden = sel.neden || (subCuts[0] && subCuts[0].neden) ||
-        ((state.job.kesimler || []).find((k) => k.bas_ms < son && k.son_ms > bas)?.neden) || "Kesildi";
+      const neden = T(sel.neden) || (subCuts[0] && T(subCuts[0].neden)) ||
+        ((state.job.kesimler || []).find((k) => k.bas_ms < son && k.son_ms > bas)?.neden && T((state.job.kesimler || []).find((k) => k.bas_ms < son && k.son_ms > bas).neden)) || T("Kesildi");
       const kvRows = [
-        ["Kaynak", `${formatTimecode(bas, true)} – ${formatTimecode(son, true)}`],
-        ["Süre", formatSn(son - bas)],
-        ["Neden", neden]
+        [T("Kaynak"), `${formatTimecode(bas, true)} – ${formatTimecode(son, true)}`],
+        [T("Süre"), formatSn(son - bas)],
+        [T("Neden"), neden]
       ];
       for (const [k, v] of kvRows) {
         const dk = document.createElement("span"); dk.className = "insp-k"; dk.textContent = k;
@@ -7309,7 +7582,7 @@ input:focus-visible {
 
       const txt = document.createElement("p");
       txt.className = "insp-text";
-      txt.textContent = sel.metin || wordTextInRange(kelimeler, bas, son) || `Sessizlik (${formatSn(son - bas)})`;
+      txt.textContent = sel.metin || wordTextInRange(kelimeler, bas, son) || T(`Sessizlik (${formatSn(son - bas)})`);
 
       const acts = document.createElement("div");
       acts.className = "insp-actions";
@@ -7318,7 +7591,7 @@ input:focus-visible {
       listenBtn.type = "button";
       listenBtn.className = "btn-flat";
       listenBtn.disabled = !state.audioBuffer;
-      listenBtn.textContent = state.previewId === prevId ? "Durdur" : "Dinle";
+      listenBtn.textContent = state.previewId === prevId ? T("Durdur") : T("Dinle");
       listenBtn.addEventListener("click", () => playCutPreview(prevId, bas, son));
       acts.append(listenBtn);
 
@@ -7326,13 +7599,13 @@ input:focus-visible {
         const resBtn = document.createElement("button");
         resBtn.type = "button";
         resBtn.className = "btn-accent";
-        resBtn.textContent = subCuts.length > 1 ? "Tümünü geri al" : "Geri al";
+        resBtn.textContent = subCuts.length > 1 ? T("Tümünü geri al") : (DIL === "en" ? "Restore" : "Geri al");
         resBtn.addEventListener("click", () => doRestoreRange(bas, son));
         acts.append(resBtn);
       } else {
         const lbl = document.createElement("span");
         lbl.className = "restored-lbl";
-        lbl.textContent = "Geri alındı";
+        lbl.textContent = T("Geri alındı");
         acts.append(lbl);
       }
 
@@ -7344,7 +7617,7 @@ input:focus-visible {
         listSec.className = "insp-section";
         const lh = document.createElement("h3");
         lh.className = "insp-title";
-        lh.textContent = `İçindeki cümleler (${subCuts.length})`;
+        lh.textContent = T(`İçindeki cümleler (${subCuts.length})`);
         listSec.append(lh);
 
         for (const sc of subCuts) {
@@ -7366,20 +7639,20 @@ input:focus-visible {
           pBtn.type = "button";
           pBtn.className = "link-btn is-muted";
           pBtn.disabled = !state.audioBuffer;
-          pBtn.textContent = state.previewId === sc.id ? "Durdur" : "Dinle";
+          pBtn.textContent = state.previewId === sc.id ? T("Durdur") : T("Dinle");
           pBtn.addEventListener("click", () => playCutPreview(sc.id, sc.bas_ms, sc.son_ms));
           bGroup.append(pBtn);
 
           if (itemRestored) {
             const rl = document.createElement("span");
             rl.className = "restored-lbl";
-            rl.textContent = "Geri alındı";
+            rl.textContent = T("Geri alındı");
             bGroup.append(rl);
           } else {
             const gb = document.createElement("button");
             gb.type = "button";
             gb.className = "link-btn";
-            gb.textContent = "Geri al";
+            gb.textContent = (DIL === "en" ? "Restore" : "Geri al");
             gb.addEventListener("click", () => doRestoreRange(sc.bas_ms, sc.son_ms));
             bGroup.append(gb);
           }
@@ -7401,7 +7674,7 @@ input:focus-visible {
         renderInspector(true);
         return;
       }
-      dom.inspBadge.textContent = "Sahne";
+      dom.inspBadge.textContent = T("Sahne");
       const proj = M.projectSceneToEdit(state.kalan, scene);
 
       const sec = document.createElement("div");
@@ -7413,8 +7686,8 @@ input:focus-visible {
       const kv = document.createElement("div");
       kv.className = "insp-kv";
       const kvRows = [
-        ["Kurgu aralığı", `${formatMinSec(proj.editStart)}–${formatMinSec(proj.editEnd)}`],
-        ["Süre", formatSn(proj.duration)]
+        [T("Kurgu aralığı"), `${formatMinSec(proj.editStart)}–${formatMinSec(proj.editEnd)}`],
+        [T("Süre"), formatSn(proj.duration)]
       ];
       for (const [k, v] of kvRows) {
         const dk = document.createElement("span"); dk.className = "insp-k"; dk.textContent = k;
@@ -7435,19 +7708,19 @@ input:focus-visible {
         tSec.className = "insp-section";
         const th = document.createElement("h3");
         th.className = "insp-title";
-        th.textContent = `Taslak kareler (${sceneTaslaks.length})`;
+        th.textContent = T(`Taslak kareler (${sceneTaslaks.length})`);
         tSec.append(th);
 
         for (const t of sceneTaslaks) {
           const rowBtn = document.createElement("button");
           rowBtn.type = "button";
           rowBtn.className = "taslak-row";
-          rowBtn.setAttribute("aria-label", `${t.sahne} taslağını büyüt`);
+          rowBtn.setAttribute("aria-label", T(`${t.sahne} taslağını büyüt`));
 
           const img = document.createElement("img");
           img.className = "taslak-thumb";
           img.src = taslakImageUrl(t);
-          img.alt = `${t.sahne} taslağı`;
+          img.alt = T(`${t.sahne} taslağı`);
 
           const info = document.createElement("span");
           info.className = "taslak-row-info";
@@ -7458,13 +7731,13 @@ input:focus-visible {
           const stLbl = document.createElement("span");
           if (t.karar === "onay") {
             stLbl.className = "taslak-status is-ok";
-            stLbl.textContent = t.durum === "uygulandi" ? "Onaylandı" : "Onaylandı (bekliyor)";
+            stLbl.textContent = t.durum === "uygulandi" ? T("Onaylandı") : T("Onaylandı (bekliyor)");
           } else if (t.karar === "duzelt") {
             stLbl.className = "taslak-status is-warn";
-            stLbl.textContent = t.metin ? `Düzelt: ${t.metin}` : "Düzelt istendi";
+            stLbl.textContent = t.metin ? T(`Düzelt: ${t.metin}`) : T("Düzelt istendi");
           } else {
             stLbl.className = "taslak-status";
-            stLbl.textContent = "Onay bekliyor";
+            stLbl.textContent = T("Onay bekliyor");
           }
           info.append(idLbl, stLbl);
           rowBtn.append(img, info);
@@ -7480,7 +7753,7 @@ input:focus-visible {
         nSec.className = "insp-section";
         const nh = document.createElement("h3");
         nh.className = "insp-title";
-        nh.textContent = `Notlar (${notes.length})`;
+        nh.textContent = T(`Notlar (${notes.length})`);
         nSec.append(nh);
         for (const n of notes) {
           nSec.append(makeNoteStatusRow(n, false));
@@ -7491,8 +7764,8 @@ input:focus-visible {
       const { wrap } = makeNoteComposer({
         sahne: scene.id,
         kaynakMs: undefined,
-        placeholder: `${scene.id} sahnesi için not yaz…`,
-        ariaLabel: `${scene.id} sahnesi için not`
+        placeholder: T(`${scene.id} sahnesi için not yaz…`),
+        ariaLabel: T(`${scene.id} sahnesi için not`)
       });
       dom.inspBody.append(wrap);
       return;
@@ -7506,12 +7779,12 @@ input:focus-visible {
         renderInspector(true);
         return;
       }
-      dom.inspBadge.textContent = "An notu";
+      dom.inspBadge.textContent = T("An notu");
       const sec = document.createElement("div");
       sec.className = "insp-section";
       const h = document.createElement("h3");
       h.className = "insp-title";
-      h.textContent = "An notu";
+      h.textContent = T("An notu");
       sec.append(h, makeNoteStatusRow(note, true));
       dom.inspBody.append(sec);
       return;
@@ -7519,17 +7792,17 @@ input:focus-visible {
 
     // 5. Composing new point note (M or toolbar Not)
     if (sel.type === "new-note") {
-      dom.inspBadge.textContent = "An notu";
+      dom.inspBadge.textContent = T("An notu");
       const infoSec = document.createElement("div");
       infoSec.className = "insp-section";
       const h = document.createElement("h3");
       h.className = "insp-title";
-      h.textContent = "Bu ana not ekle";
+      h.textContent = T("Bu ana not ekle");
       const kv = document.createElement("div");
       kv.className = "insp-kv";
       const rows = [
-        ["Sahne", sel.sahne],
-        ["Kaynak anı", formatTimecode(sel.kaynak_ms, true)]
+        [T("Sahne"), sel.sahne],
+        [T("Kaynak anı"), formatTimecode(sel.kaynak_ms, true)]
       ];
       for (const [k, v] of rows) {
         const dk = document.createElement("span"); dk.className = "insp-k"; dk.textContent = k;
@@ -7542,8 +7815,8 @@ input:focus-visible {
       const { wrap, ta } = makeNoteComposer({
         sahne: sel.sahne,
         kaynakMs: sel.kaynak_ms,
-        placeholder: "Bu an için not yaz…",
-        ariaLabel: "An notu",
+        placeholder: T("Bu an için not yaz…"),
+        ariaLabel: T("An notu"),
         onCancel: () => {
           state.selection = { type: "none" };
           renderInspector(true);
@@ -7571,7 +7844,7 @@ input:focus-visible {
     sec.className = "insp-section";
     const h = document.createElement("h3");
     h.className = "insp-title";
-    h.textContent = "Bekleyen müdahaleler";
+    h.textContent = T("Bekleyen müdahaleler");
     sec.append(h);
 
     const hasAnyPending =
@@ -7584,18 +7857,18 @@ input:focus-visible {
     if (!hasAnyPending) {
       const p = document.createElement("p");
       p.className = "insp-muted";
-      p.textContent = "Bekleyen müdahale yok. Ayrıntı için bir klip, kesim veya sahne seçin.";
+      p.textContent = T("Bekleyen müdahale yok. Ayrıntı için bir klip, kesim veya sahne seçin.");
       sec.append(p);
     } else {
       if (hasKurguDiff) {
         const ul = document.createElement("ul");
         ul.className = "ozet-list";
-        const ozetLines = (state.job.kurgu_ozet && state.job.kurgu_ozet.length > 0 && !isSaveQueueBusy())
+        const ozetLines = (DIL === "tr" && state.job.kurgu_ozet && state.job.kurgu_ozet.length > 0 && !isSaveQueueBusy())
           ? state.job.kurgu_ozet
           : buildLocalOzetLines(diff, kelimeler);
         if (ozetLines.length === 0) {
           const li = document.createElement("li");
-          li.textContent = "Kurgu güncellendi (klip bölündü).";
+          li.textContent = T("Kurgu güncellendi (klip bölündü).");
           ul.append(li);
         } else {
           for (const line of ozetLines) {
@@ -7613,15 +7886,15 @@ input:focus-visible {
           row.className = "insp-note-row";
           const txt = document.createElement("p");
           txt.className = "insp-note-text";
-          txt.textContent = (!isSaveQueueBusy() && ef.ozet) ? ef.ozet : buildLocalEffectOzet(ef);
+          txt.textContent = (DIL === "tr" && !isSaveQueueBusy() && ef.ozet) ? ef.ozet : buildLocalEffectOzet(ef);
           const meta = document.createElement("div");
           meta.className = "insp-note-meta";
           const lbl = document.createElement("span");
-          lbl.textContent = "Efekt · Bekliyor";
+          lbl.textContent = T("Efekt · Bekliyor");
           const cancelBtn = document.createElement("button");
           cancelBtn.type = "button";
           cancelBtn.className = "link-btn is-muted";
-          cancelBtn.textContent = "Vazgeç";
+          cancelBtn.textContent = T("Vazgeç");
           cancelBtn.addEventListener("click", () => {
             commitEffectChange(ef.id, {
               kaynak_ms: ef.temel.kaynak_ms,
@@ -7641,15 +7914,15 @@ input:focus-visible {
           row.className = "insp-note-row";
           const txt = document.createElement("p");
           txt.className = "insp-note-text";
-          txt.textContent = (!isSaveQueueBusy() && sub.ozet) ? sub.ozet : buildLocalSubOzet(sub);
+          txt.textContent = (DIL === "tr" && !isSaveQueueBusy() && sub.ozet) ? sub.ozet : buildLocalSubOzet(sub);
           const meta = document.createElement("div");
           meta.className = "insp-note-meta";
           const lbl = document.createElement("span");
-          lbl.textContent = "Altyazı · Bekliyor";
+          lbl.textContent = T("Altyazı · Bekliyor");
           const cancelBtn = document.createElement("button");
           cancelBtn.type = "button";
           cancelBtn.className = "link-btn is-muted";
-          cancelBtn.textContent = "Vazgeç";
+          cancelBtn.textContent = T("Vazgeç");
           cancelBtn.addEventListener("click", () => {
             commitSubtitleChange(sub.id, {
               kaynak_bas_ms: sub.temel.kaynak_bas_ms,
@@ -7670,17 +7943,17 @@ input:focus-visible {
           row.className = "insp-note-row";
           const txt = document.createElement("p");
           txt.className = "insp-note-text";
-          txt.textContent = t.ozet || (t.karar === "onay" ? `${t.sahne} taslağı onaylandı` : `${t.sahne} taslağı düzelt: ${t.metin}`);
+          txt.textContent = (DIL === "tr" && t.ozet) || (t.karar === "onay" ? T(`${t.sahne} taslağı onaylandı`) : T(`${t.sahne} taslağı düzelt: ${t.metin}`));
           const meta = document.createElement("div");
           meta.className = "insp-note-meta";
           const lbl = document.createElement("span");
-          lbl.textContent = "Taslak · Bekliyor";
+          lbl.textContent = T("Taslak · Bekliyor");
           meta.append(lbl);
           if (t.mudahale_id) {
             const cancelBtn = document.createElement("button");
             cancelBtn.type = "button";
             cancelBtn.className = "link-btn is-muted";
-            cancelBtn.textContent = "Vazgeç";
+            cancelBtn.textContent = T("Vazgeç");
             cancelBtn.addEventListener("click", () => {
               cancelBtn.disabled = true;
               cancelItemRequest(t.mudahale_id).catch(() => { cancelBtn.disabled = false; });
@@ -7705,7 +7978,7 @@ input:focus-visible {
       const cancelAllBtn = document.createElement("button");
       cancelAllBtn.type = "button";
       cancelAllBtn.className = state.confirmCancelAll ? "btn-warn" : "btn-flat";
-      cancelAllBtn.textContent = state.confirmCancelAll ? "Onayla: hepsinden vazgeç" : "Hepsinden vazgeç";
+      cancelAllBtn.textContent = state.confirmCancelAll ? T("Onayla: hepsinden vazgeç") : T("Hepsinden vazgeç");
       cancelAllBtn.addEventListener("click", () => {
         if (!state.confirmCancelAll) {
           state.confirmCancelAll = true;
@@ -7730,11 +8003,11 @@ input:focus-visible {
       lastSec.className = "insp-section";
       const lh = document.createElement("h3");
       lh.className = "insp-title";
-      lh.textContent = "Son işlenen kurgu";
+      lh.textContent = T("Son işlenen kurgu");
       const p = document.createElement("p");
       p.className = "insp-muted";
-      const label = state.job.son_kurgu.sonuc === "uygulandi" ? "Uygulandı" : "Yapılamadı";
-      p.textContent = state.job.son_kurgu.aciklama ? `${label}: ${state.job.son_kurgu.aciklama}` : label;
+      const label = state.job.son_kurgu.sonuc === "uygulandi" ? T("Uygulandı") : T("Yapılamadı");
+      p.textContent = state.job.son_kurgu.aciklama ? `${label}: ${T(state.job.son_kurgu.aciklama)}` : label;
       if (state.job.son_kurgu.sonuc === "yapilamadi") p.style.color = "var(--warn)";
       lastSec.append(lh, p);
       dom.inspBody.append(lastSec);
@@ -7743,14 +8016,14 @@ input:focus-visible {
 
   function buildLocalOzetLines(diff, kelimeler) {
     const out = [];
-    const fmtSpan = (a, b) => (a / 1000).toFixed(2).replace(".", ",") + "–" + (b / 1000).toFixed(2).replace(".", ",");
+    const fmtSpan = (a, b) => (a / 1000).toFixed(2).replace(".", OND) + "–" + (b / 1000).toFixed(2).replace(".", OND);
     for (const [a, b] of diff.restored) {
       const sn = wordTextInRange(kelimeler, a, b, 8);
-      out.push(sn ? `${fmtSpan(a, b)} geri alındı: ${sn}` : `${fmtSpan(a, b)} geri alındı`);
+      out.push(sn ? T(`${fmtSpan(a, b)} geri alındı: ${sn}`) : T(`${fmtSpan(a, b)} geri alındı`));
     }
     for (const [a, b] of diff.deleted) {
       const sn = wordTextInRange(kelimeler, a, b, 8);
-      out.push(sn ? `${fmtSpan(a, b)} silindi: ${sn}` : `${fmtSpan(a, b)} silindi`);
+      out.push(sn ? T(`${fmtSpan(a, b)} silindi: ${sn}`) : T(`${fmtSpan(a, b)} silindi`));
     }
     return out;
   }
@@ -7758,15 +8031,15 @@ input:focus-visible {
   function buildLocalEffectOzet(ef) {
     const parts = [];
     if (Boolean(ef.kapali) !== Boolean(ef.temel.kapali)) {
-      parts.push(ef.kapali ? "kapatıldı" : "açıldı");
+      parts.push(ef.kapali ? T("kapatıldı") : T("açıldı"));
     }
     if (Math.abs((ef.kazanc_db || 0) - (ef.temel.kazanc_db || 0)) > 1e-6) {
       parts.push(formatDb(ef.kazanc_db));
     }
     if (ef.kaynak_ms !== ef.temel.kaynak_ms) {
       const delta = ef.kaynak_ms - ef.temel.kaynak_ms;
-      const mag = (Math.abs(delta) / 1000).toFixed(2).replace(".", ",") + " sn";
-      parts.push(delta > 0 ? `${mag} sonraya` : `${mag} önceye`);
+      const mag = (Math.abs(delta) / 1000).toFixed(2).replace(".", OND) + SN;
+      parts.push(delta > 0 ? T(`${mag} sonraya`) : T(`${mag} önceye`));
     }
     return parts.length ? `${ef.ad} ${parts.join(", ")}` : ef.ad;
   }
@@ -7774,7 +8047,7 @@ input:focus-visible {
   function buildLocalSubOzet(sub) {
     const parts = [];
     if (Boolean(sub.kapali) !== Boolean(sub.temel.kapali)) {
-      parts.push(sub.kapali ? "kapatıldı" : "açıldı");
+      parts.push(sub.kapali ? T("kapatıldı") : T("açıldı"));
     }
     if (sub.metin !== sub.temel.metin) {
       const sn = sub.metin.length <= 40 ? sub.metin : sub.metin.slice(0, 39) + "…";
@@ -7783,7 +8056,7 @@ input:focus-visible {
     if (sub.kaynak_bas_ms !== sub.temel.kaynak_bas_ms || sub.kaynak_son_ms !== sub.temel.kaynak_son_ms) {
       parts.push(`${formatTimecode(sub.kaynak_bas_ms, true)}–${formatTimecode(sub.kaynak_son_ms, true)}`);
     }
-    return parts.length ? `Altyazı ${sub.id}: ${parts.join(", ")}` : `Altyazı ${sub.id}`;
+    return parts.length ? T(`Altyazı ${sub.id}: ${parts.join(", ")}`) : T(`Altyazı ${sub.id}`);
   }
 
   function renderAllAfterEdit() {
@@ -8557,7 +8830,7 @@ input:focus-visible {
     try {
       await saveTaslakRequest(state.viewerTaslakId, { karar: "onay" });
     } catch (err) {
-      setSaveStatus(err.message || "Kaydedilemedi", "warn", false);
+      setSaveStatus(err.message || T("Kaydedilemedi"), "warn", false);
     } finally {
       dom.btnTaslakApprove.disabled = false;
     }
@@ -8580,13 +8853,13 @@ input:focus-visible {
     if (!state.viewerTaslakId) return;
     const metin = dom.taslakFixInput.value.trim();
     if (!metin) {
-      dom.taslakFixErr.textContent = "Düzeltme notu boş olamaz.";
+      dom.taslakFixErr.textContent = T("Düzeltme notu boş olamaz.");
       dom.taslakFixErr.hidden = false;
       dom.taslakFixInput.focus();
       return;
     }
     if (metin.length > 500) {
-      dom.taslakFixErr.textContent = "Düzeltme notu en fazla 500 karakter olabilir.";
+      dom.taslakFixErr.textContent = T("Düzeltme notu en fazla 500 karakter olabilir.");
       dom.taslakFixErr.hidden = false;
       dom.taslakFixInput.focus();
       return;
@@ -8599,7 +8872,7 @@ input:focus-visible {
       state.viewerTaslakFixOpen = false;
       renderTaslakOverlay();
     } catch (err) {
-      dom.taslakFixErr.textContent = err.message || "Gönderilemedi.";
+      dom.taslakFixErr.textContent = err.message || T("Gönderilemedi.");
       dom.taslakFixErr.hidden = false;
     } finally {
       dom.btnTaslakFixSubmit.disabled = false;
@@ -9143,7 +9416,7 @@ input:focus-visible {
   async function refreshJobsList() {
     try {
       const res = await fetch("/api/isler", { cache: "no-store" });
-      if (!res.ok) throw new Error("Sunucu hatası");
+      if (!res.ok) throw new Error(T("Sunucu hatası"));
       const list = await res.json();
       state.disconnected = false;
       renderSaveStatus();
@@ -9192,7 +9465,7 @@ input:focus-visible {
         await refreshJobsList();
         return;
       }
-      if (!res.ok) throw new Error("Sunucu hatası");
+      if (!res.ok) throw new Error(T("Sunucu hatası"));
 
       state.disconnected = false;
       renderSaveStatus();
